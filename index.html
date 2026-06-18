@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프랑스어 동사 변화 연습기 - Le Conjugateur</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="가장 널리 쓰이는 프랑스어 필수 동사 10개의 현재 변화형을 파스텔톤의 모던한 UI로 학습하고 연습하세요. 가상 악센트 키보드 및 실시간 스코어 기능 제공.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Outfit', 'Noto Sans KR', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles & Animations -->
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+    .animate-pop {
+      animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+    
+    /* Glassmorphism custom support */
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-tr from-[#f0f4ff] via-[#ffffff] to-[#fff5f5] dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-300">
+
+  <!-- Top French Flag Ribbon Decoration -->
+  <div class="h-2 w-full flex">
+    <div class="w-1/3 bg-blue-500/80 dark:bg-blue-600/80"></div>
+    <div class="w-1/3 bg-white dark:bg-slate-300"></div>
+    <div class="w-1/3 bg-rose-500/80 dark:bg-rose-600/80"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-4xl w-full mx-auto px-4 py-8 md:py-12 flex-grow flex flex-col justify-between">
+    
+    <!-- Header Area -->
+    <header class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4 animate-fade-in">
+      <div class="text-center md:text-left">
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight font-['Outfit'] bg-gradient-to-r from-blue-600 via-slate-700 to-rose-600 dark:from-blue-400 dark:via-slate-200 dark:to-rose-400 bg-clip-text text-transparent flex items-center justify-center md:justify-start gap-2">
+          Le Conjugateur
+          <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-semibold font-sans align-middle">현재시제</span>
+        </h1>
+        <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">프랑스어 10가지 필수 동사의 동사 변화를 마스터해보세요!</p>
+      </div>
+
+      <!-- Theme & Reset Controls -->
+      <div class="flex items-center gap-3">
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm" aria-label="다크 모드 토글">
+          <!-- Sun Icon -->
+          <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Scoreboard Reset -->
+        <button onclick="resetScore()" class="text-xs px-3.5 py-2.5 rounded-xl border border-rose-200 dark:border-rose-950/50 bg-rose-50/50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950/40 transition font-medium flex items-center gap-1.5 shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+          </svg>
+          스코어 리셋
+        </button>
+      </div>
+    </header>
+
+    <!-- Quiz & Controls Card -->
+    <main class="flex-grow flex flex-col justify-center animate-fade-in" style="animation-delay: 0.1s;">
+      
+      <!-- Option Selector & Navigation -->
+      <div class="mb-4 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+        <!-- Verb Selection Dropdown -->
+        <div class="relative flex-grow sm:max-w-xs">
+          <label for="verbSelector" class="sr-only">학습할 동사 선택</label>
+          <select id="verbSelector" onchange="selectVerbFromDropdown(this.value)" class="w-full pl-4 pr-10 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 font-medium shadow-sm hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all duration-200 cursor-pointer appearance-none">
+            <!-- Dynamically Populated -->
+          </select>
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Learning Mode toggle (Sequential vs Random) -->
+        <div class="flex items-center bg-slate-100/80 dark:bg-slate-900/80 p-1 rounded-2xl border border-slate-200/50 dark:border-slate-800/50">
+          <button id="modeSeqBtn" onclick="setMode('sequential')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm">
+            순차 학습
+          </button>
+          <button id="modeRandBtn" onclick="setMode('random')" class="px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+            랜덤 학습
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Study Card (Glassmorphism) -->
+      <div id="quizCard" class="glass rounded-3xl border border-white/50 dark:border-slate-800/50 shadow-2xl p-6 md:p-8 flex flex-col gap-6 transition-all duration-300">
+        
+        <!-- Verb Title Display -->
+        <div class="text-center pb-4 border-b border-slate-200/50 dark:border-slate-800/50">
+          <span class="text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500 font-bold">인피니티프 (원형)</span>
+          <h2 id="verbInfinitive" class="text-4xl md:text-5xl font-extrabold font-['Outfit'] mt-1 text-slate-800 dark:text-white tracking-tight">être</h2>
+          <p id="verbMeaning" class="text-base md:text-lg text-slate-500 dark:text-slate-400 mt-2 font-medium">이다, 있다</p>
+        </div>
+
+        <!-- Conjugation Form Inputs Grid -->
+        <form id="conjugationForm" onsubmit="event.preventDefault();" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+          <!-- 6 Pronouns inputs will be dynamically generated -->
+          <div class="flex flex-col gap-4" id="leftFormCol">
+            <!-- je, tu, il/elle -->
+          </div>
+          <div class="flex flex-col gap-4" id="rightFormCol">
+            <!-- nous, vous, ils/elles -->
+          </div>
+        </form>
+
+        <!-- Virtual Accent Keypad Helper -->
+        <div class="mt-2 border-t border-slate-200/40 dark:border-slate-800/40 pt-4">
+          <div class="text-xs text-slate-400 dark:text-slate-500 font-semibold mb-2 flex items-center gap-1 justify-center sm:justify-start">
+            <svg class="w-3.5 h-3.5 text-blue-500/80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            클릭하여 악센트 입력 (마지막 포커스된 창에 자동 삽입)
+          </div>
+          <div class="flex flex-wrap gap-1.5 justify-center sm:justify-start">
+            <button type="button" onclick="insertAccent('é')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">é</button>
+            <button type="button" onclick="insertAccent('è')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">è</button>
+            <button type="button" onclick="insertAccent('à')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">à</button>
+            <button type="button" onclick="insertAccent('ç')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">ç</button>
+            <button type="button" onclick="insertAccent('ê')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">ê</button>
+            <button type="button" onclick="insertAccent('â')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">â</button>
+            <button type="button" onclick="insertAccent('î')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">î</button>
+            <button type="button" onclick="insertAccent('ô')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">ô</button>
+            <button type="button" onclick="insertAccent('û')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">û</button>
+            <button type="button" onclick="insertAccent('ë')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">ë</button>
+            <button type="button" onclick="insertAccent('ï')" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-base font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition shadow-sm">ï</button>
+          </div>
+        </div>
+
+        <!-- Feedback & Correct Count Display -->
+        <div id="feedbackBanner" class="hidden rounded-2xl p-4 transition-all duration-300">
+          <!-- Populated by JS: Success or Partial success banner -->
+        </div>
+
+        <!-- Card Buttons Footer -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <!-- Check Answers -->
+          <button id="checkBtn" onclick="checkAnswers()" class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold transition-all duration-200 active:scale-[0.98] shadow-md shadow-blue-500/10 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            정답 확인
+          </button>
+          
+          <!-- Show Hints / Auto Fill -->
+          <button onclick="fillAnswers()" class="py-3.5 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold transition-all duration-200 active:scale-[0.98] border border-slate-200/80 dark:border-slate-800 flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 00-6-6m12 0a6 6 0 01-6-6m0 0a6 6 0 00-6 6m12 0a6 6 0 01-6 6M12 18.75v-13.5" />
+            </svg>
+            전체 정답 채우기
+          </button>
+
+          <!-- Next Verb -->
+          <button id="nextBtn" onclick="nextVerb()" class="py-3.5 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-700 dark:hover:bg-emerald-800 text-white font-semibold transition-all duration-200 active:scale-[0.98] shadow-md shadow-emerald-500/10 flex items-center justify-center gap-2">
+            <span>다음 동사</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer Stats & Info -->
+    <footer class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 animate-fade-in" style="animation-delay: 0.2s;">
+      
+      <!-- LocalStorage Scoreboard Display -->
+      <div class="glass border border-white/50 dark:border-slate-800/50 px-6 py-4 rounded-2xl shadow-lg flex items-center gap-4 w-full sm:w-auto">
+        <div class="p-3 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-xl shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.504-1.125-1.125-1.125h-2.25a1.125 1.125 0 00-1.125 1.125V18.75m9-7.5V5.25a2.25 2.25 0 00-2.25-2.25H9A2.25 2.25 0 006.75 5.25v6m10.5 0A2.25 2.25 0 0113.5 13.5h-3a2.25 2.25 0 01-2.25-2.25m10.5 0H6.75" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">누적 맞춘 개수</span>
+          <div class="text-2xl font-extrabold text-slate-800 dark:text-white font-['Outfit'] mt-0.5" id="cumulativeScore">0</div>
+        </div>
+      </div>
+
+      <div class="text-center sm:text-right text-xs text-slate-400 dark:text-slate-500">
+        <p>Le Conjugateur © 2026. 순수 바닐라 JS 및 Tailwind CSS로 제작되었습니다.</p>
+        <p class="mt-1">프랑스 국기의 <span class="text-blue-500 dark:text-blue-400 font-semibold">자유(Blue)</span>, <span class="font-semibold text-slate-600 dark:text-slate-300">평등(White)</span>, <span class="text-rose-500 dark:text-rose-400 font-semibold">박애(Red)</span> 정신을 기립니다.</p>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- App Core JavaScript Logic -->
+  <script>
+    // 10 Essential French Verbs & Conjugations (Present Tense)
+    const verbs = [
+      {
+        infinitive: "être",
+        meaning: "이다, 있다",
+        conjugations: ["suis", "es", "est", "sommes", "êtes", "sont"]
+      },
+      {
+        infinitive: "avoir",
+        meaning: "가지다",
+        conjugations: ["ai", "as", "a", "avons", "avez", "ont"]
+      },
+      {
+        infinitive: "parler",
+        meaning: "말하다",
+        conjugations: ["parle", "parles", "parle", "parlons", "parlez", "parlent"]
+      },
+      {
+        infinitive: "finir",
+        meaning: "끝내다",
+        conjugations: ["finis", "finis", "finit", "finissons", "finissez", "finissent"]
+      },
+      {
+        infinitive: "aller",
+        meaning: "가다",
+        conjugations: ["vais", "vas", "va", "allons", "allez", "vont"]
+      },
+      {
+        infinitive: "faire",
+        meaning: "하다, 만들다",
+        conjugations: ["fais", "fais", "fait", "faisons", "faites", "font"]
+      },
+      {
+        infinitive: "prendre",
+        meaning: "잡다, 취하다",
+        conjugations: ["prends", "prends", "prend", "prenons", "prenez", "prennent"]
+      },
+      {
+        infinitive: "vouloir",
+        meaning: "원하다",
+        conjugations: ["veux", "veux", "veut", "voulons", "voulez", "veulent"]
+      },
+      {
+        infinitive: "pouvoir",
+        meaning: "할 수 있다",
+        conjugations: ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"]
+      },
+      {
+        infinitive: "devoir",
+        meaning: "해야 한다",
+        conjugations: ["dois", "dois", "doit", "devons", "devez", "doivent"]
+      }
+    ];
+
+    const standardPronouns = ["je", "tu", "il / elle", "nous", "vous", "ils / elles"];
+
+    // App State
+    let currentVerbIndex = 0;
+    let learningMode = 'sequential'; // 'sequential' | 'random'
+    let historyStack = []; // To keep track of shuffled history if random
+    let lastFocusedInput = null;
+    let currentVerbChecked = false;
+
+    // Load initial data on mount
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      initVerbSelector();
+      initScore();
+      loadVerb(0);
+    });
+
+    // Dark Mode Theme Init
+    function initTheme() {
+      if (localStorage.getItem('theme') === 'dark' || 
+          (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('sunIcon').classList.remove('hidden');
+        document.getElementById('moonIcon').classList.add('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('sunIcon').classList.add('hidden');
+        document.getElementById('moonIcon').classList.remove('hidden');
+      }
+    }
+
+    // Toggle Dark Theme
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      if (isDark) {
+        localStorage.setItem('theme', 'dark');
+        document.getElementById('sunIcon').classList.remove('hidden');
+        document.getElementById('moonIcon').classList.add('hidden');
+      } else {
+        localStorage.setItem('theme', 'light');
+        document.getElementById('sunIcon').classList.add('hidden');
+        document.getElementById('moonIcon').classList.remove('hidden');
+      }
+    }
+
+    // Init Dropdown Selector
+    function initVerbSelector() {
+      const selector = document.getElementById("verbSelector");
+      selector.innerHTML = "";
+      verbs.forEach((v, idx) => {
+        const option = document.createElement("option");
+        option.value = idx;
+        option.textContent = `${idx + 1}. ${v.infinitive} (${v.meaning})`;
+        selector.appendChild(option);
+      });
+    }
+
+    // Init score from LocalStorage
+    function initScore() {
+      const cumulativeScore = localStorage.getItem("french_conjugator_score") || "0";
+      document.getElementById("cumulativeScore").textContent = cumulativeScore;
+    }
+
+    // Change learning mode
+    function setMode(mode) {
+      learningMode = mode;
+      const seqBtn = document.getElementById("modeSeqBtn");
+      const randBtn = document.getElementById("modeRandBtn");
+
+      if (mode === 'sequential') {
+        seqBtn.className = "px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm";
+        randBtn.className = "px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200";
+      } else {
+        randBtn.className = "px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 shadow-sm";
+        seqBtn.className = "px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200";
+      }
+    }
+
+    // Select Verb from Dropdown
+    function selectVerbFromDropdown(val) {
+      currentVerbIndex = parseInt(val);
+      loadVerb(currentVerbIndex);
+    }
+
+    // Generate Dynamic Pronoun Label based on starting letter of conjugation
+    function getPronounLabel(index, conjugation) {
+      const basePronoun = standardPronouns[index];
+      if (index === 0) {
+        // If "je" conjugation starts with vowel or mute h, shorten to "j'"
+        const startsWithVowel = /^[aeiouyâêîôûàèùé]/i.test(conjugation);
+        return startsWithVowel ? "j'" : "je";
+      }
+      return basePronoun;
+    }
+
+    // Render Verb inputs and set state
+    function loadVerb(idx) {
+      currentVerbIndex = idx;
+      currentVerbChecked = false;
+      document.getElementById("verbSelector").value = idx;
+      
+      const verb = verbs[idx];
+      document.getElementById("verbInfinitive").textContent = verb.infinitive;
+      document.getElementById("verbMeaning").textContent = verb.meaning;
+
+      const leftCol = document.getElementById("leftFormCol");
+      const rightCol = document.getElementById("rightFormCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      // Feedback banner hides
+      const feedbackBanner = document.getElementById("feedbackBanner");
+      feedbackBanner.classList.add("hidden");
+      feedbackBanner.className = "hidden rounded-2xl p-4 transition-all duration-300";
+
+      // Build 6 input fields
+      verb.conjugations.forEach((conj, i) => {
+        const pronoun = getPronounLabel(i, conj);
+        const col = i < 3 ? leftCol : rightCol;
+
+        // Container structure
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "flex flex-col gap-1.5 animate-fade-in";
+        itemDiv.style.animationDelay = `${i * 0.05}s`;
+
+        // Inner wrap
+        const wrapDiv = document.createElement("div");
+        wrapDiv.className = "relative flex items-center";
+
+        // Label
+        const label = document.createElement("label");
+        label.setAttribute("for", `input-${i}`);
+        // For 'j'', no extra space after it
+        const pronounText = pronoun === "j'" ? "j'" : `${pronoun} `;
+        label.innerHTML = `<span class="inline-block w-20 text-slate-500 dark:text-slate-400 font-semibold text-right pr-3 font-['Outfit'] text-sm md:text-base">${pronounText}</span>`;
+
+        // Input element
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = `input-${i}`;
+        input.autocomplete = "off";
+        input.placeholder = "변화형 입력...";
+        input.className = "flex-grow bg-white/70 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl py-3 px-4 text-slate-800 dark:text-white font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all duration-200 text-sm md:text-base";
+        
+        // Tracking focused input for virtual keyboard
+        input.addEventListener("focus", () => {
+          lastFocusedInput = input;
+        });
+
+        // Answer Indicator Icon Container
+        const iconDiv = document.createElement("div");
+        iconDiv.id = `icon-${i}`;
+        iconDiv.className = "absolute right-3 top-1/2 -translate-y-1/2 hidden";
+
+        wrapDiv.appendChild(label);
+        wrapDiv.appendChild(input);
+        wrapDiv.appendChild(iconDiv);
+        itemDiv.appendChild(wrapDiv);
+
+        // Feedback placeholder (correct conjugation to show if incorrect)
+        const answerReveal = document.createElement("div");
+        answerReveal.id = `reveal-${i}`;
+        answerReveal.className = "hidden text-xs text-rose-600 dark:text-rose-400 font-semibold pl-20 transition-all duration-200";
+        itemDiv.appendChild(answerReveal);
+
+        col.appendChild(itemDiv);
+      });
+
+      // Clear layout effects
+      const quizCard = document.getElementById("quizCard");
+      quizCard.className = "glass rounded-3xl border border-white/50 dark:border-slate-800/50 shadow-2xl p-6 md:p-8 flex flex-col gap-6 transition-all duration-300";
+
+      // Reset focused input
+      setTimeout(() => {
+        const firstInput = document.getElementById("input-0");
+        if (firstInput) {
+          firstInput.focus();
+          lastFocusedInput = firstInput;
+        }
+      }, 100);
+    }
+
+    // Insert character at cursor position in last focused input
+    function insertAccent(char) {
+      if (!lastFocusedInput) {
+        // If nothing is focused yet, fallback to the first input field
+        lastFocusedInput = document.getElementById("input-0");
+      }
+      
+      const input = lastFocusedInput;
+      if (!input) return;
+
+      const start = input.selectionStart || 0;
+      const end = input.selectionEnd || 0;
+      const text = input.value;
+      
+      input.value = text.substring(0, start) + char + text.substring(end);
+      
+      // Move cursor right after the newly inserted character
+      const newCursorPos = start + char.length;
+      input.selectionStart = input.selectionEnd = newCursorPos;
+      input.focus();
+    }
+
+    // Evaluate answers
+    function checkAnswers() {
+      const verb = verbs[currentVerbIndex];
+      let correctCount = 0;
+      let incorrectInputs = [];
+
+      verb.conjugations.forEach((conj, i) => {
+        const input = document.getElementById(`input-${i}`);
+        const iconContainer = document.getElementById(`icon-${i}`);
+        const reveal = document.getElementById(`reveal-${i}`);
+        
+        // Strict grading with trimming and lowercase conversion
+        const val = input.value.trim().toLowerCase();
+        const correctConj = conj.toLowerCase();
+
+        if (val === correctConj) {
+          correctCount++;
+          // Style Success
+          input.className = "flex-grow bg-emerald-50/50 dark:bg-emerald-950/20 border-2 border-emerald-500 rounded-2xl py-3 px-4 text-emerald-800 dark:text-emerald-300 font-medium focus:outline-none transition-all duration-200 text-sm md:text-base animate-pop";
+          iconContainer.innerHTML = `
+            <svg class="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+          `;
+          iconContainer.classList.remove("hidden");
+          reveal.classList.add("hidden");
+        } else {
+          incorrectInputs.push(input);
+          // Style Error
+          input.className = "flex-grow bg-rose-50/50 dark:bg-rose-950/20 border-2 border-rose-400 rounded-2xl py-3 px-4 text-rose-800 dark:text-rose-300 font-medium focus:outline-none transition-all duration-200 text-sm md:text-base animate-shake";
+          iconContainer.innerHTML = `
+            <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          `;
+          iconContainer.classList.remove("hidden");
+          
+          // Reveal Correct Answer
+          reveal.innerHTML = `<span class="inline-block mt-0.5 bg-rose-100 dark:bg-rose-950/50 px-2 py-0.5 rounded-md">정답: <strong class="font-['Outfit']">${conj}</strong></span>`;
+          reveal.classList.remove("hidden");
+        }
+      });
+
+      // Update Cumulative score if we haven't already counted this verb's submit
+      if (!currentVerbChecked) {
+        const currentCumulative = parseInt(localStorage.getItem("french_conjugator_score") || "0");
+        const newScore = currentCumulative + correctCount;
+        localStorage.setItem("french_conjugator_score", newScore);
+        document.getElementById("cumulativeScore").textContent = newScore;
+        
+        // Add visual score update pop effect
+        const scoreboardElement = document.getElementById("cumulativeScore");
+        scoreboardElement.classList.add("animate-pop");
+        setTimeout(() => scoreboardElement.classList.remove("animate-pop"), 300);
+
+        currentVerbChecked = true;
+      }
+
+      // Show Feedback Banner
+      const feedbackBanner = document.getElementById("feedbackBanner");
+      feedbackBanner.classList.remove("hidden");
+      feedbackBanner.innerHTML = "";
+
+      const quizCard = document.getElementById("quizCard");
+
+      if (correctCount === 6) {
+        feedbackBanner.className = "rounded-2xl p-4 transition-all duration-300 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-300 font-semibold text-center flex items-center justify-center gap-2 animate-pop";
+        feedbackBanner.innerHTML = `
+          <span class="text-xl">🌟</span>
+          <span>완벽합니다! 6개 동사 변화를 모두 맞췄습니다!</span>
+        `;
+        quizCard.classList.add("ring-2", "ring-emerald-400");
+      } else {
+        feedbackBanner.className = "rounded-2xl p-4 transition-all duration-300 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-center flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2";
+        feedbackBanner.innerHTML = `
+          <span>📝 6개 중 <strong class="text-indigo-600 dark:text-indigo-400 font-['Outfit'] text-lg">${correctCount}</strong>개를 맞췄습니다.</span>
+          <span class="text-xs text-slate-400">틀린 단어를 확인하고 다시 연습해보세요.</span>
+        `;
+        quizCard.classList.add("ring-2", "ring-rose-400/70");
+      }
+
+      // Focus first wrong input if exists
+      if (incorrectInputs.length > 0) {
+        incorrectInputs[0].focus();
+        lastFocusedInput = incorrectInputs[0];
+      }
+    }
+
+    // Auto-fill answers for debugging/cheat purposes
+    function fillAnswers() {
+      const verb = verbs[currentVerbIndex];
+      verb.conjugations.forEach((conj, i) => {
+        const input = document.getElementById(`input-${i}`);
+        input.value = conj;
+        // Trigger event in case we bind updates
+        input.dispatchEvent(new Event('input'));
+      });
+    }
+
+    // Reset Cumulative Score
+    function resetScore() {
+      if (confirm("누적 맞춘 개수를 정말 초기화하시겠습니까?")) {
+        localStorage.setItem("french_conjugator_score", "0");
+        document.getElementById("cumulativeScore").textContent = "0";
+      }
+    }
+
+    // Move to next verb
+    function nextVerb() {
+      let nextIndex = 0;
+      if (learningMode === 'sequential') {
+        nextIndex = (currentVerbIndex + 1) % verbs.length;
+      } else {
+        // Random Mode: select an index different from current one
+        do {
+          nextIndex = Math.floor(Math.random() * verbs.length);
+        } while (nextIndex === currentVerbIndex && verbs.length > 1);
+      }
+      loadVerb(nextIndex);
+    }
+  </script>
+</body>
+</html>
